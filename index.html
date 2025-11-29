@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos globales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f5f0;
+            color: #3c2f2d;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navegación - MEJORADA PARA RESPONSIVIDAD */
+        nav {
+            background-color: rgba(139, 107, 77, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 28px;
+            font-weight: 400;
+            color: #000000;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: #090909;
+            text-decoration: none;
+            font-family: 'Fredoka One', cursive;
+            font-weight: 400;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #d4b896;
+        }
+        
+        /* Menú hamburguesa para móviles */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 30px;
+            height: 21px;
+            position: relative;
+        }
+        
+        .menu-toggle span {
+            background: #000;
+            height: 3px;
+            width: 100%;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+        
+        .menu-toggle span:nth-child(1) {
+            top: 0;
+        }
+        
+        .menu-toggle span:nth-child(2) {
+            top: 9px;
+        }
+        
+        .menu-toggle span:nth-child(3) {
+            top: 18px;
+        }
+        
+        /* Hero Section - MEJORADA PARA RESPONSIVIDAD */
+        .hero {
+            margin-top: 0;
+            height: 100vh;
+            min-height: 600px;
+            background-image: url('./tazaCafe.png');
+            background-size: cover;
+            background-position: 30% 40%;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            text-align: left;
+            position: relative;
+            padding-top: 80px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #f8f5f0;
+            max-width: 550px;
+            padding: 30px;
+            margin-left: 8%;
+            margin-top: 6%;
+        }
+        
+        .hero-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            width: 600px;
+        }
+        
+        .hero-subtitle {
+            font-family: 'Fredoka One', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 35px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 450px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: flex-start;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: #ffffff;
+            color: #3c2f2d;
+            border: 2px solid #ffffff;
+        }
+        
+        .btn-secondary {
+            background-color: #a78256;
+            color: #ffffff;
+            border: 2px solid #a78256;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary:hover {
+            background-color: #f0f0f0;
+            border-color: #f0f0f0;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #8b6b4d;
+            border-color: #8b6b4d;
+        }
+
+        /* Sección Features - MEJORADA PARA RESPONSIVIDAD */
+        .features {
+            padding: 80px 0;
+            background-color: #FEFAEE;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            color: #3c2f2d;
+            font-weight: 400;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+        
+        .features-grid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #8b6b4d, transparent);
+        }
+        
+        .features-grid::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 25%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #8b6b4d, transparent);
+        }
+        
+        .features-grid .feature-item:nth-child(2)::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -20px;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #8b6b4d, transparent);
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 30px 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+        
+        .feature-icon-container {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+            margin-bottom: 15px;
+        }
+        
+        .feature-icon-outer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4a762, #b6956a);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(212, 167, 98, 0.3);
+        }
+        
+        .feature-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8b6b4d, #a78256);
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            top: 35%;
+            left: 35%;
+            box-shadow: 
+                14px 10px 0 #ffffff,
+                10px 20px 0 #ffffff,
+                20px 20px 0 #ffffff,
+                14px 32px 0 #ffffff,
+                6px 12px 0 #ffffff,
+                22px 12px 0 #ffffff,
+                6px 28px 0 #ffffff,
+                22px 28px 0 #ffffff;
+        }
+        
+        .feature-text {
+            flex: 1;
+            width: 100%;
+        }
+        
+        .feature-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #3c2f2d;
+            font-weight: 400;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .feature-details {
+            text-align: center;
+        }
+        
+        .feature-detail {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #5a4a42;
+            line-height: 1.4;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+        }
+
+        /* Why Choose Us Section - MEJORADA PARA RESPONSIVIDAD */
+        .why-us {
+            padding: 0;
+            background: #f8f5f0;
+        }
+        
+        .why-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            min-height: 500px;
+        }
+        
+        .why-left {
+            background: #3c2f2d;
+            color: #f8f5f0;
+            padding: 50px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .why-right {
+            background: #e6d5c3;
+            color: #3c2f2d;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .why-center {
+            position: relative;
+            background: #d4b896;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .why-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #8b6b4d, #a78256);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+        }
+        
+        .why-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        
+        .why-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('./cafeMita.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.8;
+        }
+        
+        .why-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .why-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #d4b896;
+            font-style: italic;
+        }
+        
+        .promo-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: #d4b896;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            font-weight: 400;
+        }
+        
+        .promo-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #d4b896;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+        
+        .description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: #b8a99a;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+        
+        .divider {
+            height: 1px;
+            background: rgba(212, 184, 150, 0.3);
+            margin: 18px 0;
+            border: none;
+        }
+        
+        .footer-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: #d4b896;
+            margin-bottom: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .footer-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #f8f5f0;
+            font-weight: 700;
+        }
+        
+        /* Right side styles */
+        .why-right .why-title {
+            color: #3c2f2d;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+        
+        .why-right .why-subtitle {
+            color: #8b6b4d;
+            font-size: 1.1rem;
+        }
+        
+        .why-right .promo-title {
+            color: #8b6b4d;
+            font-size: 1.8rem;
+            
+        }
+        
+        .why-right .promo-subtitle {
+            color: #8b6b6d;
+            font-size: 1rem;
+        }
+        
+        .why-right .description {
+            color: #5a4a42;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .why-right .divider {
+            background: rgba(139, 107, 77, 0.3);
+        }
+        
+        .why-right .footer-title {
+            color: #8b6b4d;
+            font-size: 0.9rem;
+        }
+        
+        .why-right .footer-subtitle {
+            color: #3c2f2d;
+            font-size: 1.1rem;
+        }
+
+        /* Estilos para el contenido izquierdo */
+        .organic-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: #d4b896;
+            margin-bottom: 8px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        
+        .organic-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: #d4b896;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .organic-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: #b8a99a;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        
+        .total-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: #d4b896;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* Botón Satisfactorio - MODIFICADO */
+        .satisfactory-btn {
+            padding: 8px 20px;
+            background-color: #ffffff;
+            color: #3c2f2d;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 25px;
+            width: 120px;
+            align-self: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-right: 30px;
+        }
+        
+        .satisfactory-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        
+        .why-right .satisfactory-btn {
+            background-color: #8b6b4d;
+            color: #f8f5f0;
+        }
+        
+        .why-right .satisfactory-btn:hover {
+            background-color: #7a5d42;
+        }
+
+        /* Estilos para el botón Café Especial */
+        .coffee-btn-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .coffee-especial-btn {
+            padding: 12px 30px;
+            background-color: #5D4037;
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 8px rgba(93, 64, 55, 0.3);
+        }
+
+        .coffee-especial-btn:hover {
+            background-color: #4E342E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(93, 64, 55, 0.4);
+        }
+
+        /* Morning Happy Section - MEJORADA PARA RESPONSIVIDAD */
+        .morning-happy {
+            padding: 100px 0;
+            background-color: #FEFAEE;
+        }
+        
+        .morning-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .morning-left {
+            padding-right: 40px;
+        }
+        
+        .morning-right {
+            padding-left: 40px;
+        }
+        
+        .morning-main-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: #3c2f2d;
+        }
+        
+        .morning-text {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            color: #5a4a42;
+        }
+
+        /* Nuevos botones para Morning Happy - MODIFICADOS */
+        .morning-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .morning-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Botón izquierdo ahora tiene el estilo del derecho */
+        .morning-btn-primary {
+            background-color: transparent;
+            color: #8b6b4d;
+            border: 2px solid #8b6b4d;
+        }
+        
+        /* Botón derecho ahora tiene el estilo del izquierdo */
+        .morning-btn-secondary {
+            background-color: #8b6b4d;
+            color: #ffffff;
+        }
+        
+        .morning-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        
+        .morning-btn-primary:hover {
+            background-color: #8b6b4d;
+            color: #ffffff;
+        }
+        
+        .morning-btn-secondary:hover {
+            background-color: #7a5d42;
+        }
+
+        .visit-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #3c2f2d;
+            margin-bottom: 35px;
+            text-align: center
+        }
+        
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .image-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            width: 100%;
+            aspect-ratio: 1/1; /* Mantener relación cuadrada */
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-placeholder {
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+        }
+        
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .image-text {
+            display: none;
+        }
+
+        /* Sección WIM Your Homi - MEJORADA PARA RESPONSIVIDAD */
+        .wim-section {
+            padding: 60px 0;
+            background: linear-gradient(rgba(60, 47, 45, 0.7), rgba(60, 47, 45, 0.7)), 
+                        url('./imagenLarga.png');
+            background-size: cover;
+            background-position: center;
+            color: #f8f5f0;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .wim-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .wim-content {
+            max-width: 500px;
+            margin-left: -8cm;
+            padding-left: 0;
+            margin-top: -50px;
+            margin-right: 60px;
+        }
+        
+        .wim-right {
+            /* Esta columna está vacía, solo para el diseño */
+        }
+        
+        .wim-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .wim-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            letter-spacing: 0.5px;
+        }
+        
+        .wim-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 25px;
+            color: #d4b896;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Botón Coffe para la sección WIM */
+        .wim-coffee-btn {
+            padding: 12px 30px;
+            background-color: #d4b896;
+            color: #3c2f2d;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            display: block;
+            margin-right: 800px;
+            box-shadow: 0 4px 8px rgba(212, 184, 150, 0.3);
+        }
+
+        .wim-coffee-btn:hover {
+            background-color: #c5a882;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(212, 184, 150, 0.4);
+        }
+
+        /* Products Section - MEJORADA PARA RESPONSIVIDAD */
+        .products {
+            padding: 80px 0;
+            background-color: #f8f5f0;
+        }
+        
+        .products .section-title {
+            margin-bottom: 60px;
+            font-size: 3rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            position: relative;
+        }
+        
+        /* Líneas doradas verticales */
+        .products-grid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 33.33%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #d4b896, transparent);
+        }
+        
+        .products-grid::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 33.33%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #d4b896, transparent);
+        }
+        
+        .product-item {
+            text-align: left;
+            padding: 0 20px;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+        }
+        
+        .product-icon-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+        }
+        
+        .product-icon-outer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #d4a762, #b6956a);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(212, 167, 98, 0.3);
+        }
+        
+        .product-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #8b6b4d, #a78256);
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+        }
+        
+        .product-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .product-content {
+            flex: 1;
+        }
+        
+        .product-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #3c2f2d;
+            font-weight: 400;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .product-text {
+            color: #5a4a42;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+        }
+
+        /* BLOQUE SUPER FINO MODIFICADO */
+        .thin-footer {
+            background-color: #3c2f2d;
+            padding: 25px 0;
+            color: #f8f5f0;
+            font-family: 'Montserrat', sans-serif;
+            border-top: 1px solid rgba(212, 184, 150, 0.3);
+        }
+        
+        .thin-footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .thin-footer-left {
+            display: flex;
+            flex-direction: column;
+            margin-left: 0;
+        }
+        
+        .caffeto-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        
+        .santander-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #FFD700;
+            font-weight: 600;
+        }
+        
+        .thin-footer-center {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .social-circle {
+            width: 40px;
+            height: 40px;
+            background-color: #d4b896;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #3c2f2d;
+            font-size: 18px;
+        }
+        
+        .social-circle:hover {
+            background-color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .thin-footer-right {
+            display: flex;
+            gap: 12px;
+            margin-right: 0;
+        }
+        
+        .footer-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-btn-white {
+            background-color: #ffffff;
+            color: #3c2f2d;
+        }
+        
+        .footer-btn-coffee {
+            background-color: #8b6b4d;
+            color: #ffffff;
+        }
+        
+        .footer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        
+        .footer-btn-white:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .footer-btn-coffee:hover {
+            background-color: #7a5d42;
+        }
+        
+        .thin-footer-link {
+            color: #b8a99a;
+            text-decoration: none;
+            font-size: 11px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .thin-footer-link:hover {
+            color: #d4b896;
+        }
+        
+        .thin-footer-divider {
+            color: #8b6b4d;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        /* Pantallas grandes (992px - 1200px) */
+        @media (max-width: 1200px) {
+            .wim-content {
+                margin-left: -4cm;
+                margin-right: 40px;
+            }
+            
+            .wim-coffee-btn {
+                margin-right: 500px;
+            }
+        }
+        
+        /* Tablets (768px - 992px) */
+        @media (max-width: 992px) {
+            .features-grid, .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .why-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .why-center {
+                width: 100%;
+                height: 200px;
+                order: -1;
+            }
+            
+            .why-image {
+                height: 100%;
+                width: 100%;
+            }
+            
+            .morning-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .morning-left, .morning-right {
+                padding: 0;
+            }
+            
+            .images-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .wim-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .wim-content {
+                margin: 0 20px;
+                text-align: center;
+                margin-top: 0;
+                margin-left: 0;
+            }
+            
+            .wim-coffee-btn {
+                margin: 20px auto 0;
+                display: block;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .hero-title, .hero-subtitle {
+                font-size: 3.5rem;
+            }
+            
+            .features-grid::before,
+            .features-grid::after,
+            .features-grid .feature-item:nth-child(2)::after {
+                display: none;
+            }
+            
+            .products-grid::before,
+            .products-grid::after {
+                display: none;
+            }
+            
+            .hero-content {
+                margin-left: 0;
+                margin-top: 15%;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .morning-buttons {
+                justify-content: center;
+            }
+            
+            .thin-footer-container {
+                flex-direction: column;
+                gap: 25px;
+                text-align: center;
+            }
+            
+            .thin-footer-left, .thin-footer-right {
+                margin: 0;
+            }
+            
+            .product-title {
+                white-space: normal;
+            }
+        }
+        
+        /* Tablets pequeñas y móviles grandes (576px - 768px) */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(139, 107, 77, 0.95);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+                text-align: center;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .morning-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn, .morning-btn {
+                width: 180px;
+            }
+            
+            .hero-title, .hero-subtitle {
+                font-size: 3rem;
+                width: 100%;
+            }
+            
+            .why-left, .why-right {
+                padding: 40px 30px;
+            }
+            
+            .images-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .image-card {
+                width: 100%;
+                max-width: 250px;
+                margin: 0 auto;
+            }
+            
+            .hero-content {
+                margin-top: 20%;
+                padding: 20px;
+            }
+            
+            .thin-footer-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .wim-content {
+                margin-left: 0;
+                padding-left: 0;
+                margin-top: 0;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            /* Ajustes para los círculos en móvil */
+            .feature-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .feature-icon-container {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .product-title {
+                white-space: normal;
+                text-align: center;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .morning-main-title {
+                font-size: 2.5rem;
+            }
+            
+            .wim-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Móviles (300px - 576px) */
+        @media (max-width: 576px) {
+            .features-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title, .hero-subtitle {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .why-left, .why-right {
+                padding: 30px 20px;
+            }
+            
+            .products .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+            }
+            
+            .hero-content {
+                margin-top: 25%;
+            }
+            
+            .image-card {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .wim-content {
+                margin-left: 0;
+                padding-left: 0;
+                margin-top: 0;
+            }
+            
+            .product-icon-container {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .product-icon-outer {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .product-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            /* Ajustes adicionales para los círculos en móvil pequeño */
+            .feature-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .feature-text {
+                text-align: center;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .product-title {
+                font-size: 1.3rem;
+                white-space: normal;
+                text-align: center;
+            }
+            
+            .hero-description {
+                font-size: 0.9rem;
+            }
+            
+            .morning-text {
+                font-size: 0.9rem;
+            }
+            
+            .description {
+                font-size: 0.9rem;
+            }
+            
+            .thin-footer-container {
+                padding: 0 15px;
+            }
+            
+            .social-circle {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+            
+            .footer-btn {
+                padding: 8px 15px;
+                font-size: 11px;
+            }
+            
+            .caffeto-text {
+                font-size: 1.2rem;
+            }
+            
+            .santander-text {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Móviles muy pequeños (hasta 300px) */
+        @media (max-width: 300px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .hero-title, .hero-subtitle {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .morning-main-title {
+                font-size: 1.8rem;
+            }
+            
+            .wim-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-title, .product-title {
+                font-size: 1.2rem;
+            }
+            
+            .btn, .morning-btn, .footer-btn {
+                padding: 8px 15px;
+                font-size: 10px;
+            }
+            
+            .hero-buttons, .morning-buttons {
+                gap: 10px;
+            }
+            
+            .thin-footer-center {
+                gap: 10px;
+            }
+            
+            .social-circle {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+            }
+            
+            .thin-footer-right {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .hero-content {
+                padding: 15px;
+            }
+            
+            .feature-item, .product-item {
+                padding: 20px 10px;
+            }
+            
+            .feature-icon-container {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .feature-icon-outer {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .feature-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .product-icon-container {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .product-icon-outer {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .product-icon {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación - MEJORADA CON MENÚ HAMBURGUESA -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Coffee</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Looking</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-title">Savor the Perfect</div>
+            <div class="hero-subtitle">Brew!</div>
+            <p class="hero-description">Your People look hard every minute for sure. Live online, glamour. Get your coffee, download and make amazing appearance.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">WARNING</button>
+                <button class="btn btn-secondary">FEAUTY</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Features$</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-content">
+                        <div class="feature-icon-container">
+                            <div class="feature-icon-outer"></div>
+                            <div class="feature-icon"></div>
+                        </div>
+                        <div class="feature-text">
+                            <h3 class="feature-title">Espresso</h3>
+                            <div class="feature-details">
+                                <div class="feature-detail">Downloads important ingredients from</div>
+                                <div class="feature-detail">Ivorygyntho to more recent customers are</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-content">
+                        <div class="feature-icon-container">
+                            <div class="feature-icon-outer"></div>
+                            <div class="feature-icon"></div>
+                        </div>
+                        <div class="feature-text">
+                            <h3 class="feature-title">Latte</h3>
+                            <div class="feature-details">
+                                <div class="feature-detail">Go to the top 10 minutes of service and to get my</div>
+                                <div class="feature-detail">Gamelute over I've developed over a decade</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-content">
+                        <div class="feature-icon-container">
+                            <div class="feature-icon-outer"></div>
+                            <div class="feature-icon"></div>
+                        </div>
+                        <div class="feature-text">
+                            <h3 class="feature-title">Cold Brew</h3>
+                            <div class="feature-details">
+                                <div class="feature-detail">bunch with a lot of technology and add-on</div>
+                                <div class="feature-detail">More likely to be cheaper and in addition</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-content">
+                        <div class="feature-icon-container">
+                            <div class="feature-icon-outer"></div>
+                            <div class="feature-icon"></div>
+                        </div>
+                        <div class="feature-text">
+                            <h3 class="feature-title">Cappuccino</h3>
+                            <div class="feature-details">
+                                <div class="feature-detail">with our brand's fans.</div>
+                                <div class="feature-detail">curety tips than it does.</div>
+                                <div class="feature-detail">Why Choose Us?</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us">
+        <div class="why-container">
+            <!-- Lado izquierdo - Contenido original -->
+            <div class="why-left">
+                <h2 class="why-title">Why Choose Us?</h2>
+                <p class="description">
+                    How to develop a clean, open-source, appropriate. Contribute to customer experience and work with us with opportunities to create a clean way to drive business and enjoy success. customers that will continue to thrive. Gamelute comes through core culture.
+                </p>
+                <hr class="divider">
+                <button class="satisfactory-btn">Coffe</button>
+            </div>
+            
+            <!-- Centro - Imagen que ocupa toda la columna -->
+            <div class="why-center">
+                <div class="why-image">
+                    <!-- La imagen ahora ocupa todo el espacio -->
+                </div>
+            </div>
+            
+            <!-- Lado derecho -->
+            <div class="why-right">
+                <h2 class="why-title">200 off from -10 am</h2>
+                <p class="description">
+                    How to develop a clean, open-source, appropriate. Contribute to customer experience and work with us with opportunities to create a clean way to drive business and enjoy success. customers that will continue to thrive. Gamelute comes through core culture.
+                </p>
+                <hr class="divider">
+                <div class="coffee-btn-container">
+                    <button class="coffee-especial-btn">Café Especial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Morning Happy Section -->
+    <section class="morning-happy">
+        <div class="container">
+            <div class="morning-container">
+                <!-- Columna Izquierda - Morning Happy actualizada -->
+                <div class="morning-left">
+                    <div class="morning-content">
+                        <h2 class="morning-main-title">Morning Happy -</h2>
+                        <p class="morning-text">
+                            Gamelute can be used to learn how to build solutions, help skills and improve customer experience and deliver services to customers, creating opportunities to thrive.
+                        </p>
+                        <!-- Botones agregados debajo del texto -->
+                        <div class="morning-buttons">
+                            <button class="morning-btn morning-btn-primary">3.6CM 2.4G</button>
+                            <button class="morning-btn morning-btn-secondary">Get 1/0/2</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna Derecha - 4 imágenes de café cuadradas y más grandes -->
+                <div class="morning-right">
+                    <h3 class="visit-title">Visit Us TODAY</h3>
+                    <div class="images-grid">
+                        <div class="image-card">
+                            <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+                            </div>
+                        </div>
+                        
+                        <div class="image-card">
+                            <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+                            </div>
+                        </div>
+                        
+                        <div class="image-card">
+                            <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+                            </div>
+                        </div>
+                        
+                        <div class="image-card">
+                            <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección WIM Your Homi -->
+    <section class="wim-section">
+        <div class="container">
+            <div class="wim-container">
+                <div class="wim-content">
+                    <h2 class="wim-title">WIM Your Homi</h2>
+                    <div class="wim-subtitle">
+                        COME TO SCHOOL AND SUCCESSFULLY LOVE<br>
+                        OUR NOSTALGUMENT WILL BE USED BY CHANGES
+                    </div>
+                    <!-- Botón Coffe agregado -->
+                    <button class="wim-coffee-btn">Coffe</button>
+                </div>
+                <div class="wim-right">
+                    <!-- Columna vacía para el diseño -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <div class="products-grid">
+                <!-- Primer producto -->
+                <div class="product-item">
+                    <div class="product-icon-container">
+                        <div class="product-icon-outer"></div>
+                        <div class="product-icon">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Visit Us TODAY">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Visit Us TODAY</h3>
+                        <p class="product-text">Build solutions, help skills and improve customer</p>
+                    </div>
+                </div>
+                
+                <!-- Segundo producto -->
+                <div class="product-item">
+                    <div class="product-icon-container">
+                        <div class="product-icon-outer"></div>
+                        <div class="product-icon">
+                            <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="About Mobile">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">About Mobile</h3>
+                        <p class="product-text">Build solutions, help skill</p>
+                    </div>
+                </div>
+                
+                <!-- Tercer producto -->
+                <div class="product-item">
+                    <div class="product-icon-container">
+                        <div class="product-icon-outer"></div>
+                        <div class="product-icon">
+                            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Will/ Your Houi">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Will/ Your Houi</h3>
+                        <p class="product-text">experience and deliver services to customers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOQUE SUPER FINO -->
+    <section class="thin-footer">
+        <div class="thin-footer-container">
+            <div class="thin-footer-left">
+                <div class="caffeto-text">Caffeto San Gil</div>
+                <div class="santander-text">Santander</div>
+            </div>
+            
+            <div class="thin-footer-center">
+                <a href="#" class="social-circle">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-circle">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-circle">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-circle">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <div class="thin-footer-right">
+                <button class="footer-btn footer-btn-white">Buscar</button>
+                <button class="footer-btn footer-btn-coffee">Regresar</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // JavaScript para el menú hamburguesa
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+        
+        // Cerrar menú al hacer clic en un enlace (para móviles)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
